@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -20,6 +20,7 @@ import {
   GITHUB_URL,
   LINKEDIN_URL,
 } from "@/data/siteConfig";
+import Starfield from "@/components/layout/Starfield";
 
 const SOCIALS = [
   {
@@ -34,16 +35,6 @@ const SOCIALS = [
     href: LINKEDIN_URL,
     icon: FaLinkedinIn,
   },
-];
-
-const STARS = [
-  { x: 8, y: 18, size: 2, delay: 0.2 },
-  { x: 19, y: 72, size: 3, delay: 1.1 },
-  { x: 35, y: 12, size: 2, delay: 0.7 },
-  { x: 54, y: 83, size: 2, delay: 1.8 },
-  { x: 71, y: 15, size: 3, delay: 0.5 },
-  { x: 87, y: 65, size: 2, delay: 1.4 },
-  { x: 94, y: 27, size: 2, delay: 0.9 },
 ];
 
 export default function Contact() {
@@ -96,21 +87,7 @@ export default function Contact() {
         <div className="absolute -right-36 top-1/3 hidden h-[420px] w-[420px] rounded-full bg-fuchsia-500/[0.10] blur-[130px] sm:block" />
         <div className="absolute bottom-0 left-1/3 hidden h-[320px] w-[400px] rounded-full bg-pink-400/[0.07] blur-[130px] md:block" />
 
-        {STARS.map((star, index) => (
-          <span
-            key={index}
-            className={`absolute rounded-full bg-purple-100 shadow-[0_0_10px_3px_rgba(216,180,254,0.28)] ${index % 2 === 1 ? "hidden sm:block" : ""} ${reduceMotion ? "opacity-50" : "animate-twinkle"}`}
-            style={
-              {
-                left: `${star.x}%`,
-                top: `${star.y}%`,
-                width: star.size,
-                height: star.size,
-                "--twinkle-delay": `${star.delay}s`,
-              } as CSSProperties
-            }
-          />
-        ))}
+        <Starfield variant="contact" reduceMotion={!!reduceMotion} />
       </div>
 
       {/* MAIN CONTAINER */}

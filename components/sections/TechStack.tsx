@@ -23,6 +23,7 @@ import {
 
 import { techStackData } from "@/data/techStack";
 import { certificates } from "@/data/certificates";
+import Starfield from "@/components/layout/Starfield";
 
 type CategoryStyle = {
   icon: LucideIcon;
@@ -201,6 +202,7 @@ function FloatingStars({ reduceMotion }: { reduceMotion: boolean }) {
       <div className="absolute -left-32 top-24 h-56 w-56 rounded-full bg-purple-500/[0.07] blur-[75px] md:h-72 md:w-72 md:blur-[110px]" />
       <div className="absolute -right-32 top-1/3 hidden h-80 w-80 rounded-full bg-pink-500/[0.06] blur-[120px] sm:block" />
       <div className="absolute bottom-0 left-[40%] hidden h-64 w-64 rounded-full bg-indigo-400/[0.045] blur-[110px] md:block" />
+      <Starfield variant="stack" reduceMotion={reduceMotion} />
     </div>
   );
 }

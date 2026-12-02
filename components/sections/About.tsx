@@ -23,6 +23,7 @@ import {
   type TimelineIconName,
 } from "@/data/timeline";
 import { GITHUB_URL } from "@/data/siteConfig";
+import Starfield from "@/components/layout/Starfield";
 
 const iconMap: Record<TimelineIconName, LucideIcon> = {
   graduation: GraduationCap,
@@ -89,6 +90,7 @@ export default function About() {
         <div className="absolute -left-40 top-20 h-[280px] w-[280px] rounded-full bg-purple-500/10 blur-[75px] md:h-[420px] md:w-[420px] md:blur-[130px]" />
         <div className="absolute right-[-10%] top-[35%] hidden h-[420px] w-[420px] rounded-full bg-pink-500/10 blur-[130px] sm:block" />
         <div className="absolute bottom-0 left-[35%] hidden h-[350px] w-[350px] rounded-full bg-cyan-400/5 blur-[120px] md:block" />
+        <Starfield variant="about" reduceMotion={!!reduceMotion} />
       </div>
 
       <div className="portfolio-container relative z-10">

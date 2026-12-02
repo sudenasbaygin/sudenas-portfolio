@@ -28,6 +28,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
+import Starfield from "@/components/layout/Starfield";
 
 const emptySubscribe = () => () => {};
 
@@ -193,6 +194,8 @@ export default function Projects() {
         <div className="absolute bottom-0 left-1/3 hidden h-72 w-72 rounded-full bg-pink-400/[0.06] blur-[120px] md:block" />
 
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(192,132,252,0.035),transparent_60%)]" />
+
+        <Starfield variant="projects" reduceMotion={!!reduceMotion} />
       </div>
 
       <div className="portfolio-container">
