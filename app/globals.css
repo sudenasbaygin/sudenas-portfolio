@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+  --color-text-primary: hsl(210 40% 98%);
+  --color-text-secondary: hsl(255 20% 75%);
+}
+
+@layer base {
+  :root {
+    --background: 270 35% 11%;
+    --surface: 270 30% 16%;
+    --surface-hover: 270 35% 21%;
+
+    --primary: 271 91% 65%;
+    --purple-light: 292 84% 61%;
+    --pink-soft: 330 80% 72%;
+    --blue-soft: 220 85% 72%;
+
+    --text-primary: 210 40% 98%;
+    --text-secondary: 255 20% 75%;
+
+    --border: 270 25% 28%;
+    --radius-card: 28px;
+  }
+
+  html {
+    background: #1a102e;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+
+    color: #f8fafc;
+
+    /*
+      ANA SAYFA ATMOSFERİ
+
+      Burada tek bir düz renk yok.
+      Mor → lila → hafif pembe → tekrar mor.
+      Hero'dan aşağı doğru devam eder.
+    */
+    background:
+      radial-gradient(
+        ellipse 80% 55% at 78% 5%,
+        rgba(192, 132, 252, 0.18),
+        transparent 65%
+      ),
+
+      radial-gradient(
+        ellipse 70% 50% at 12% 18%,
+        rgba(139, 92, 246, 0.16),
+        transparent 70%
+      ),
+
+      radial-gradient(
+        ellipse 65% 45% at 82% 48%,
+        rgba(236, 72, 153, 0.07),
+        transparent 70%
+      ),
+
+      radial-gradient(
+        ellipse 70% 55% at 30% 85%,
+        rgba(124, 58, 237, 0.12),
+        transparent 70%
+      ),
+
+      linear-gradient(
+        180deg,
+        #1a102e 0%,
+        #211438 25%,
+        #24163d 50%,
+        #211437 75%,
+        #1b102f 100%
+      );
+
+    background-attachment: scroll;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  @media (min-width: 1024px) and (hover: hover) {
+    body {
+      background-attachment: fixed;
+    }
+  }
+
+  /*
+    Seçim rengi
+  */
+  ::selection {
+    background: rgba(217, 70, 239, 0.35);
+    color: white;
+  }
+}
+
+/* ============================================================
+   LAYOUT CONTAINERS
+============================================================ */
+
+.portfolio-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .portfolio-container {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio-container {
+    padding-inline: 4rem;
+  }
+}
+
+.portfolio-section {
+  position: relative;
+  width: 100%;
+}
+
+/* ============================================================
+   GPU-COMPOSITED AMBIENT ANIMATIONS
+   (Zero main-thread JS overhead; automatically disabled under
+   prefers-reduced-motion: reduce)
+============================================================ */
+
+@keyframes dreamy-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes twinkle-star {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes twinkle-diamond {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: rotate(45deg) scale(0.75);
+  }
+  50% {
+    opacity: 0.95;
+    transform: rotate(90deg) scale(1.3);
+  }
+}
+
+@keyframes soft-pulse-glow {
+  0%,
+  100% {
+    opacity: 0.14;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.24;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes wave-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(-16px, 10px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes wave-drift-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(2deg);
+  }
+  50% {
+    transform: translate3d(18px, -8px, 0) rotate(-1.5deg);
+  }
+}
+
+.animate-dreamy-float {
+  animation: dreamy-float 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-twinkle {
+  animation: twinkle-star var(--twinkle-duration, 4s) ease-in-out
+    var(--twinkle-delay, 0s) infinite;
+}
+
+.animate-twinkle-diamond {
+  animation: twinkle-diamond 4s ease-in-out var(--twinkle-delay, 0s) infinite;
+}
+
+.animate-soft-glow {
+  animation: soft-pulse-glow 5.5s ease-in-out infinite;
+}
+
+.animate-wave-drift {
+  animation: wave-drift 12s ease-in-out infinite;
+}
+
+.animate-wave-drift-reverse {
+  animation: wave-drift-reverse 11s ease-in-out 1s infinite;
+}
+
+/* ============================================================
+   SOFT GLASS
+============================================================ */
+
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.018)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@media (min-width: 768px) {
+  .glass-card {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+}
+
+/* ============================================================
+   DREAMY GLOW
+============================================================ */
+
+.aurora-card:hover {
+  border-color: rgba(216, 180, 254, 0.28);
+
+  box-shadow:
+    0 0 35px rgba(168, 85, 247, 0.18),
+    0 20px 70px rgba(168, 85, 247, 0.08);
+}
+
+/* ============================================================
+   REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
