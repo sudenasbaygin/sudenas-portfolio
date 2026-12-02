@@ -3,16 +3,12 @@
 import React, { useRef } from "react";
 import Image from "next/image";
 import {
-  Paintbrush,
   Sparkles,
   GraduationCap,
   Code2,
   Briefcase,
   FlaskConical,
   GitBranch,
-  Waves,
-  Anchor,
-  Gamepad2,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -209,39 +205,6 @@ export default function About() {
           {/* ================= RIGHT: STICKY COLUMN ================= */}
           <aside className="relative h-full">
             <div className="sticky top-28 space-y-6">
-              {/* HOBBIES */}
-              <div className="px-2">
-                <div className="mb-4 flex items-center gap-2">
-                  <Sparkles size={14} className="text-fuchsia-300" />
-
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-white/55">
-                    Outside the Code
-                  </span>
-                </div>
-
-                <div className="flex flex-wrap gap-x-6 gap-y-3">
-                  <span className="flex items-center gap-2 text-sm text-white/70">
-                    <Waves size={16} className="text-cyan-300" />
-                    Swimming
-                  </span>
-
-                  <span className="flex items-center gap-2 text-sm text-white/70">
-                    <Anchor size={16} className="text-pink-300" />
-                    Diving
-                  </span>
-
-                  <span className="flex items-center gap-2 text-sm text-white/70">
-                    <Gamepad2 size={16} className="text-purple-300" />
-                    Games
-                  </span>
-
-                  <span className="flex items-center gap-2 text-sm text-white/70">
-                    <Paintbrush size={16} className="text-yellow-300" />
-                    Drawing
-                  </span>
-                </div>
-              </div>
-
               {/* GITHUB CARD */}
               <a
                 href={GITHUB_URL}
