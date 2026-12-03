@@ -17,22 +17,13 @@ export interface TimelineEvent {
 
 export const timelineData: TimelineEvent[] = [
   {
-    year: "2024",
-    title: "Started Computer Engineering",
-    subtitle: "Kastamonu University · 2024 – 2025",
+    year: "2024 – Present",
+    title: "B.Sc. in Computer Engineering",
+    subtitle: "Sivas Cumhuriyet University · 3rd Year (Expected 2028)",
     description:
-      "Began my B.Sc. in Computer Engineering at Kastamonu University, building a foundation in programming, algorithms, data structures, and object-oriented software design.",
+      "Started Computer Engineering at Kastamonu University in 2024 and transferred to Sivas Cumhuriyet University in 2025, building a foundation in algorithms, databases, backend systems, and software architecture.",
     icon: "graduation",
     color: "purple",
-  },
-  {
-    year: "2025",
-    title: "Transfer to Sivas Cumhuriyet University",
-    subtitle: "Sivas Cumhuriyet University · 2025 – 2028 (Expected)",
-    description:
-      "Completed a horizontal transfer to Sivas Cumhuriyet University Department of Computer Engineering, focusing on backend development, database systems, and software architecture.",
-    icon: "code",
-    color: "pink",
   },
   {
     year: "Jul – Aug 2026",

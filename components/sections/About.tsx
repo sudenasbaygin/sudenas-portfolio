@@ -112,9 +112,8 @@ export default function About() {
           </div>
 
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/65 md:text-xl">
-            Started Computer Engineering at Kastamonu University in 2024 and
-            transferred to Sivas Cumhuriyet University in 2025. Below is the
-            timeline of my coursework, research, internship, and team builds.
+            A brief timeline of my Computer Engineering studies, internship
+            experience, research, and team projects.
           </p>
         </motion.div>
 
