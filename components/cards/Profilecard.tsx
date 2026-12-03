@@ -8,7 +8,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { MapPin, GraduationCap, Rocket, Sparkles } from "lucide-react";
+import { MapPin, GraduationCap, Rocket, Code2, Terminal } from "lucide-react";
 
 type ProfileCardProps = {
   reduceMotion: boolean;
@@ -106,7 +106,7 @@ export default function ProfileCard({ reduceMotion }: ProfileCardProps) {
             aria-hidden="true"
             className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-purple-950/45 backdrop-blur-md"
           >
-            <Sparkles className="h-4 w-4 text-fuchsia-200" />
+            <Terminal className="h-4 w-4 text-fuchsia-200" />
           </div>
         </div>
 
@@ -143,7 +143,7 @@ export default function ProfileCard({ reduceMotion }: ProfileCardProps) {
 
             <div className="pointer-events-none absolute inset-2 rounded-full bg-gradient-to-br from-fuchsia-300/15 via-purple-400/10 to-sky-300/10 blur-sm" />
 
-            <Sparkles className="relative z-10 h-6 w-6 text-fuchsia-100 drop-shadow-[0_0_10px_rgba(244,114,182,0.8)]" />
+            <Code2 className="relative z-10 h-6 w-6 text-fuchsia-100 drop-shadow-[0_0_10px_rgba(244,114,182,0.8)]" />
 
             <span className="absolute right-4 top-4 h-1.5 w-1.5 rounded-full bg-white/80 shadow-[0_0_8px_3px_rgba(255,255,255,0.45)]" />
           </div>
