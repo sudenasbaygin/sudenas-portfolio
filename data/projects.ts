@@ -8,12 +8,20 @@ export type ProjectVisualKind =
   | "space"
   | "desktop";
 
+export type ProjectCategory =
+  | "Internship Project"
+  | "Research Project"
+  | "Team Project"
+  | "Hackathon Project"
+  | "Personal Project";
+
 export interface Project {
   id: string;
   title: string;
   subtitle: string;
+  category: ProjectCategory;
   role: string;
-  period?: string;
+  period: string;
   status?: "In Progress";
   description: string;
   contributions: string[];
@@ -28,7 +36,8 @@ export const projects: Project[] = [
   {
     id: "ekinexpo",
     title: "EkinExpo",
-    subtitle: "Software Development Internship",
+    subtitle: "Corporate Website & Management System",
+    category: "Internship Project",
     role: "Software Development Intern",
     period: "July 2026 – August 2026",
     description:
@@ -48,8 +57,9 @@ export const projects: Project[] = [
     id: "tubitak-2209a",
     title: "TÜBİTAK 2209-A",
     subtitle: "Social Media Health Content Analysis",
-    role: "AI & Data Processing · Research Project",
-    period: "Research Project",
+    category: "Research Project",
+    role: "AI & Data Processing",
+    period: "November 2026",
     description:
       "Academic research project evaluating the reliability of health and nutrition content shared on social media using text preprocessing, TF-IDF, and LinearSVC classification.",
     contributions: [
@@ -71,7 +81,8 @@ export const projects: Project[] = [
     id: "botanica-ai",
     title: "BotanicaAI",
     subtitle: "Plant Recognition & Disease Analysis System",
-    role: "Image Analysis & Dataset Preparation · Team Project",
+    category: "Team Project",
+    role: "Image Analysis & Dataset Preparation",
     period: "November 2026",
     description:
       "Team project for plant species and disease classification, where I focused on dataset research, visual quality control, duplicate/corrupted sample detection, and preprocessing.",
@@ -93,8 +104,9 @@ export const projects: Project[] = [
   {
     id: "smart-hazard-detection",
     title: "Smart Autonomous Hazard Detection System",
-    subtitle: "IoT Team Project",
-    role: "Team Project Contributor · IoT",
+    subtitle: "IoT Indoor Hazard Monitoring & Response",
+    category: "Team Project",
+    role: "IoT Systems Contributor",
     period: "November 2026",
     description:
       "IoT-based team project detecting indoor hazards (fire, gas leaks, water leaks, roof seepage) via water, gas, and temperature sensors with automated safety responses and mobile monitoring.",
@@ -111,13 +123,14 @@ export const projects: Project[] = [
     id: "quicklead-ai",
     title: "QuickLead AI",
     subtitle: "Location-Based Business Evaluation MVP",
-    role: "Freelance MVP Developer",
+    category: "Personal Project",
+    role: "Backend & MVP Developer",
     period: "November 2026 – In Progress",
     status: "In Progress",
     description:
-      "In-progress freelance MVP integrating FastAPI, Nominatim, Overpass API, and Grok to evaluate business data by location and target audience. Does not perform automated outreach.",
+      "In-progress personal MVP integrating FastAPI, Nominatim, Overpass API, and Grok to evaluate business data by location and target audience. Does not perform automated outreach.",
     contributions: [
-      "Developing a freelance MVP currently in progress (not yet completed).",
+      "Developing a personal MVP currently in progress (not yet completed).",
       "Worked on FastAPI backend integration with Nominatim and Overpass API for location-based business data.",
       "Integrated Grok to evaluate business records according to location and target audience criteria.",
       "Scoped strictly to data evaluation; does not perform automated email or message sending.",
@@ -128,9 +141,10 @@ export const projects: Project[] = [
   {
     id: "ai-triage",
     title: "AI-Powered Triage System",
-    subtitle: "Healthcare Triage Prototype · Hackathon",
-    role: "Frontend Developer · 2026",
-    period: "Hackathon · 2026",
+    subtitle: "Healthcare Triage Prototype",
+    category: "Hackathon Project",
+    role: "Frontend Developer",
+    period: "2026",
     description:
       "Hackathon prototype supporting emergency triage prioritization where I built the React user interface and handled REST API integration and client-side data flows.",
     contributions: [
@@ -146,9 +160,10 @@ export const projects: Project[] = [
   {
     id: "orbiteyes",
     title: "OrbitEyes",
-    subtitle: "Space Debris Tracking System · Hackathon",
-    role: "Backend Support · 2026",
-    period: "Hackathon · 2026",
+    subtitle: "Space Debris Tracking System",
+    category: "Hackathon Project",
+    role: "Backend Support",
+    period: "2026",
     description:
       "Hackathon team project tracking orbital space debris through simulation, where I supported backend development, data processing, data flow, and API integration.",
     contributions: [
@@ -163,9 +178,10 @@ export const projects: Project[] = [
   {
     id: "airline-reservation",
     title: "Airline Reservation System",
-    subtitle: "Desktop Flight Management · Personal Project",
-    role: "C# Developer · Personal Project",
-    period: "Personal Project",
+    subtitle: "Desktop Flight Management Application",
+    category: "Personal Project",
+    role: "C# Developer",
+    period: "2025",
     description:
       "A desktop flight reservation application built with C# and Windows Forms featuring flight search and selection, seat assignment, and dynamic pricing.",
     contributions: [

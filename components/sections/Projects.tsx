@@ -291,11 +291,11 @@ export default function Projects() {
                   {/* Image gradient */}
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1c122b] via-[#1c122b]/30 to-black/10" />
 
-                  {/* Project badge + status */}
+                  {/* Project category + status */}
                   <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
-                    <div className="flex items-center gap-1.5 rounded-full border border-white/15 bg-[#1b1028]/65 px-3 py-1.5 text-[10px] tracking-wider text-white/90 backdrop-blur-md">
+                    <div className="flex items-center gap-1.5 rounded-full border border-white/15 bg-[#1b1028]/70 px-3 py-1.5 text-[10px] font-medium uppercase tracking-wider text-white/95 backdrop-blur-md">
                       <Sparkles size={11} className="text-fuchsia-200" />
-                      PROJECT {String(index + 1).padStart(2, "0")}
+                      {project.category}
                     </div>
 
                     {project.status === "In Progress" && (
@@ -347,8 +347,8 @@ export default function Projects() {
                   </div>
 
                   <div className="mt-auto flex items-center justify-between border-t border-white/[0.08] pt-4">
-                    <span className="truncate pr-3 text-[11px] text-white/55">
-                      {project.period || project.role}
+                    <span className="truncate pr-3 text-[11px] font-medium text-white/60">
+                      {project.period}
                     </span>
 
                     <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-fuchsia-200 transition-all duration-300 group-hover:gap-2.5 group-hover:text-pink-200">
@@ -470,11 +470,9 @@ export default function Projects() {
                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#211532]/60 via-transparent to-transparent" />
 
                         <div className="absolute bottom-3 left-3 flex flex-wrap items-center gap-2">
-                          <div className="flex items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3 py-1.5 text-[10px] text-white/90 backdrop-blur-md">
+                          <div className="flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-3 py-1.5 text-[10px] uppercase tracking-wider text-white/95 backdrop-blur-md">
                             <span className="h-1.5 w-1.5 rounded-full bg-fuchsia-300" />
-                            {selectedProject.period
-                              ? selectedProject.period.toUpperCase()
-                              : "PROJECT OVERVIEW"}
+                            {selectedProject.category} · {selectedProject.period}
                           </div>
 
                           {selectedProject.status === "In Progress" && (
@@ -501,7 +499,8 @@ export default function Projects() {
                         </h3>
 
                         <p className="mt-2 text-xs font-medium text-purple-200/80">
-                          {selectedProject.role}
+                          {selectedProject.role} · {selectedProject.category} ·{" "}
+                          {selectedProject.period}
                         </p>
 
                         <div className="mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-300" />

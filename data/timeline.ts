@@ -26,29 +26,38 @@ export const timelineData: TimelineEvent[] = [
     color: "purple",
   },
   {
+    year: "2026",
+    title: "Hackathon Projects",
+    subtitle: "AI-Powered Triage · OrbitEyes",
+    description:
+      "Built React frontend interfaces and REST API flows for an AI healthcare triage prototype, and supported backend data processing and API integration for the OrbitEyes space debris tracking platform.",
+    icon: "code",
+    color: "pink",
+  },
+  {
     year: "Jul – Aug 2026",
     title: "Software Development Internship",
-    subtitle: "EkinExpo · Full-Stack Web & Backend",
+    subtitle: "EkinExpo · Internship Project",
     description:
       "Contributed to a web application using Next.js, FastAPI, and PostgreSQL, working on CRUD operations, JWT authentication, RBAC authorization, audit logging, and frontend-backend integration.",
     icon: "briefcase",
     color: "cyan",
   },
   {
-    year: "2026",
-    title: "Health Content Reliability Research & Hackathons",
-    subtitle: "TÜBİTAK 2209-A · AI-Powered Triage · OrbitEyes",
+    year: "Nov 2026",
+    title: "Health Content Reliability Research",
+    subtitle: "TÜBİTAK 2209-A · Research Project",
     description:
-      "Worked on text preprocessing, TF-IDF, LinearSVC classification, and evaluation metrics (accuracy, F1-score, confusion matrix) for TÜBİTAK 2209-A, alongside hackathon projects in React frontend and backend support.",
+      "Worked on text preprocessing, dataset preparation, feature extraction, TF-IDF and LinearSVC classification, and evaluation metrics (accuracy, F1-score, confusion matrix).",
     icon: "flask",
     color: "yellow",
   },
   {
     year: "Nov 2026 – Present",
-    title: "Dataset Preparation, IoT & Freelance MVP",
+    title: "Team & Personal Projects",
     subtitle: "BotanicaAI · Smart Hazard Detection · QuickLead AI (In Progress)",
     description:
-      "Working on plant image quality control and dataset preparation (BotanicaAI), an IoT indoor hazard detection team project, and an in-progress freelance MVP (QuickLead AI) alongside 3rd-year Computer Engineering studies.",
+      "Working on plant image quality control and dataset preparation (BotanicaAI), an IoT indoor hazard detection team project, and an in-progress personal MVP (QuickLead AI).",
     icon: "sparkles",
     color: "emerald",
   },
